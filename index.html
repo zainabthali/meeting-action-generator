@@ -243,16 +243,16 @@
   <div class="api-key-box">
     <div class="ak-header">
       <div class="ak-dot" id="ak-dot"></div>
-      <span class="ak-label">OpenAI API Key</span>
+      <span class="ak-label">Google Gemini API Key</span>
       <span class="ak-sub" id="ak-status">Not connected</span>
     </div>
     <div class="ak-row">
-      <input type="password" id="api-key-input" placeholder="sk-..." autocomplete="off" />
+      <input type="password" id="api-key-input" placeholder="AIzaSy..." autocomplete="off" />
       <button onclick="saveKey()">Save</button>
     </div>
     <div class="ak-note">
-      Your key is saved only in your browser (localStorage) and sent directly to OpenAI — never stored elsewhere.
-      Get a key at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a>.
+      Your key is saved only in your browser (localStorage) and sent directly to Google — never stored elsewhere.
+      Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> (no credit card needed).
     </div>
   </div>
 
@@ -389,8 +389,8 @@ Example:
 
   function saveKey() {
     const val = keyInput.value.trim();
-    if (!val.startsWith('sk-')) { showError('API key should start with "sk-"'); return; }
-    localStorage.setItem('oai_key', val);
+    if (!val.startsWith('AIza')) { showError('Gemini API key should start with "AIza"'); return; }
+    localStorage.setItem('gemini_key', val);
     keyInput.value = '';
     setKeyConnected(true);
   }
@@ -402,7 +402,7 @@ Example:
 
   // Load saved key on startup
   window.addEventListener('DOMContentLoaded', () => {
-    if (localStorage.getItem('oai_key')) setKeyConnected(true);
+    if (localStorage.getItem('gemini_key')) setKeyConnected(true);
   });
 
   // Allow Enter in key input
@@ -462,10 +462,10 @@ Example:
   // ── Generate ─────────────────────────────────────────────────────────────
   async function generate() {
     hideError();
-    const key  = localStorage.getItem('oai_key');
+    const key  = localStorage.getItem('gemini_key');
     const text = transcript.value.trim();
 
-    if (!key)  { showError('Please save your OpenAI API key first.'); return; }
+    if (!key)  { showError('Please save your Gemini API key first.'); return; }
     if (!text) { showError('Please upload a file or paste your transcript.'); return; }
 
     document.getElementById('generate-btn').disabled = true;
@@ -500,18 +500,17 @@ Transcript:
 ${text}`;
 
     try {
-      const res = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${key}`
-        },
-        body: JSON.stringify({
-          model: 'gpt-4o',
-          temperature: 0.2,
-          messages: [{ role: 'user', content: prompt }]
-        })
-      });
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.2 }
+          })
+        }
+      );
 
       if (!res.ok) {
         const err = await res.json();
@@ -519,7 +518,7 @@ ${text}`;
       }
 
       const data  = await res.json();
-      const raw   = data.choices[0].message.content.trim();
+      const raw   = data.candidates[0].content.parts[0].text.trim();
       // Strip ```json fences if model adds them
       const clean = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/,'');
       const out   = JSON.parse(clean);

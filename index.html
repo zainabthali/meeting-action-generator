@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meeting Action Generator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background: #f7f8fa;
+    color: #1f2328;
+    padding: 32px 16px 64px;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header { margin-bottom: 32px; }
+  .header .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7c5cd8;
+    background: #f0ebff;
+    border: 1px solid #d4c5f9;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; color: #1f2328; line-height: 1.3; }
+  .header p { margin-top: 6px; color: #57606a; font-size: 14px; }
+
+  /* Upload zone */
+  .upload-zone {
+    border: 2px dashed #c8d3de;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    margin-bottom: 20px;
+  }
+  .upload-zone:hover { border-color: #3b82d4; background: #f4f8ff; }
+  .upload-zone svg { display: block; margin: 0 auto 12px; color: #57606a; }
+  .upload-zone .upload-title { font-size: 15px; font-weight: 600; color: #1f2328; }
+  .upload-zone .upload-sub { font-size: 13px; color: #57606a; margin-top: 4px; }
+  .upload-zone .upload-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 20px;
+    background: #3b82d4;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Textarea */
+  .paste-label { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; display: block; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1f2328;
+    background: #fff;
+    resize: vertical;
+    outline: none;
+    line-height: 1.5;
+  }
+  textarea:focus { border-color: #3b82d4; }
+
+  /* Generate button */
+  .generate-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 11px 28px;
+    background: #7c5cd8;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+  }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
+
+  /* Output section label */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #57606a;
+    margin-bottom: 16px;
+  }
+
+  /* Cards grid */
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .card-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-icon.blue   { background: #dbeafe; color: #1d4ed8; }
+  .card-icon.red    { background: #fee2e2; color: #b91c1c; }
+  .card-icon.green  { background: #dcfce7; color: #15803d; }
+  .card-icon.indigo { background: #ede9fe; color: #6d28d9; }
+
+  .card-title { font-size: 13px; font-weight: 700; color: #1f2328; }
+  .card-count {
+    margin-left: auto;
+    font-size: 11px; font-weight: 600; color: #57606a;
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 12px; padding: 1px 8px;
+  }
+
+  .item-list { list-style: none; }
+  .item-list li {
+    font-size: 13px; color: #1f2328;
+    padding: 7px 0; border-bottom: 1px solid #f0f1f3;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .item-list li:last-child { border-bottom: none; }
+  .item-list li .bullet {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 6px; flex-shrink: 0;
+  }
+  .bullet.blue   { background: #3b82f6; }
+  .bullet.red    { background: #ef4444; }
+  .bullet.green  { background: #22c55e; }
+  .bullet.indigo { background: #8b5cf6; }
+
+  .card.full { margin-bottom: 16px; }
+
+  /* Jira ticket rows */
+  .jira-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid #f0f1f3; font-size: 13px;
+  }
+  .jira-row:last-child { border-bottom: none; }
+  .jira-key {
+    font-size: 11px; font-weight: 700; color: #3b82d4;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    border-radius: 4px; padding: 2px 7px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+  }
+  .jira-meta { flex: 1; }
+  .jira-summary { font-weight: 600; color: #1f2328; }
+  .jira-detail { color: #57606a; font-size: 12px; margin-top: 1px; }
+  .jira-priority {
+    font-size: 11px; font-weight: 600;
+    border-radius: 4px; padding: 2px 7px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .priority-high   { background: #fee2e2; color: #b91c1c; }
+  .priority-medium { background: #fef9c3; color: #92400e; }
+  .priority-low    { background: #dcfce7; color: #166534; }
+
+  /* Email block */
+  .email-block {
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 8px; padding: 18px 20px;
+    font-size: 13.5px; line-height: 1.7; color: #1f2328;
+  }
+  .email-block .email-meta {
+    font-size: 12px; color: #57606a;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;
+  }
+  .email-block .email-meta span { font-weight: 600; color: #1f2328; }
+  .email-block h3 { font-size: 14px; font-weight: 700; margin: 14px 0 6px; color: #1f2328; }
+  .email-block ul { padding-left: 18px; color: #1f2328; }
+  .email-block ul li { margin-bottom: 3px; }
+  .email-block p { margin-bottom: 6px; }
+
+  .copy-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .copy-btn {
+    font-size: 12px; font-weight: 600; color: #57606a;
+    background: none; border: 1px solid #e5e7eb;
+    border-radius: 5px; padding: 4px 12px; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* How it works */
+  .how-it-works {
+    background: #ffffff; border: 1px solid #e5e7eb;
+    border-radius: 10px; padding: 20px 24px; margin-top: 36px;
+  }
+  .how-it-works h2 {
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: #57606a; margin-bottom: 14px;
+  }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .step-item { font-size: 12px; color: #57606a; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #ede9fe; color: #6d28d9;
+    font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 6px;
+  }
+  .step-label { font-weight: 600; color: #1f2328; font-size: 12px; margin-bottom: 2px; }
+
+  /* Audience tags */
+  .audience { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .audience-tag {
+    font-size: 12px; font-weight: 600; color: #57606a;
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 20px; padding: 3px 12px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center; margin-top: 48px;
+    padding-top: 16px; border-top: 1px solid #e5e7eb;
+    font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="badge">AI-Powered</div>
+    <h1>Meeting Action Generator</h1>
+    <p>Upload or paste Teams meeting notes or a transcript — instantly extract actions, risks, decisions, Jira tickets, and an email summary.</p>
+    <div class="audience">
+      <span class="audience-tag">Business Analysts</span>
+      <span class="audience-tag">Scrum Masters</span>
+      <span class="audience-tag">Project Managers</span>
+      <span class="audience-tag">Tech Leads</span>
+    </div>
+  </div>
+
+  <div class="upload-zone">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    <div class="upload-title">Drag &amp; drop your meeting file here</div>
+    <div class="upload-sub">Supports .txt, .docx, .pdf, .vtt (Teams transcript), .srt</div>
+    <div class="upload-btn">Browse files</div>
+  </div>
+
+  <label class="paste-label">Or paste transcript / notes directly</label>
+  <textarea placeholder="Paste your meeting notes or Teams transcript here…&#10;&#10;Example:&#10;[09:02] Sarah: We need to migrate the auth service before Q3. John will own this.&#10;[09:05] Mike: Risk — the legacy API might not support OAuth 2.0 without a rewrite.&#10;[09:10] Sarah: Agreed, we'll go with the microservices approach. John to raise a Jira ticket."></textarea>
+
+  <button class="generate-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+    Generate Outputs
+  </button>
+
+  <hr class="divider" />
+
+  <div class="section-title">Generated Outputs — Example from sample transcript</div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon blue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="card-title">Action Items</span>
+        <span class="card-count">4 items</span>
+      </div>
+      <ul class="item-list">
+        <li><span class="bullet blue"></span><span><strong>John</strong> — Own auth service migration plan. Due: Sprint 12.</span></li>
+        <li><span class="bullet blue"></span><span><strong>Mike</strong> — Investigate OAuth 2.0 compatibility with legacy API. Due: Fri.</span></li>
+        <li><span class="bullet blue"></span><span><strong>Sarah</strong> — Confirm Q3 deadline with stakeholders. Due: EOW.</span></li>
+        <li><span class="bullet blue"></span><span><strong>John</strong> — Raise Jira epic for microservices migration. Due: Mon.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon red">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <span class="card-title">Risks</span>
+        <span class="card-count">3 items</span>
+      </div>
+      <ul class="item-list">
+        <li><span class="bullet red"></span><span><strong>High</strong> — Legacy API may not support OAuth 2.0 without full rewrite.</span></li>
+        <li><span class="bullet red"></span><span><strong>Medium</strong> — Q3 deadline is at risk if API investigation takes &gt;1 week.</span></li>
+        <li><span class="bullet red"></span><span><strong>Low</strong> — Team capacity reduced — Mike on leave week of 14th.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon green">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <span class="card-title">Decisions</span>
+        <span class="card-count">2 items</span>
+      </div>
+      <ul class="item-list">
+        <li><span class="bullet green"></span><span>Adopt <strong>microservices architecture</strong> for auth service rewrite.</span></li>
+        <li><span class="bullet green"></span><span>Migration to be completed and tested <strong>before Q3 release</strong>.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon indigo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="11" y2="15"/></svg>
+        </div>
+        <span class="card-title">Jira Tickets</span>
+        <span class="card-count">3 drafts</span>
+      </div>
+      <ul class="item-list">
+        <li><span class="bullet indigo"></span><span><strong>EPIC</strong> — Auth Service Microservices Migration</span></li>
+        <li><span class="bullet indigo"></span><span><strong>Story</strong> — Investigate OAuth 2.0 legacy API support</span></li>
+        <li><span class="bullet indigo"></span><span><strong>Task</strong> — Define migration plan &amp; timeline for Q3</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-header">
+      <div class="card-icon indigo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="11" y2="15"/></svg>
+      </div>
+      <span class="card-title">Jira Ticket Drafts — Ready to copy</span>
+    </div>
+    <div class="jira-row">
+      <span class="jira-key">EPIC-01</span>
+      <div class="jira-meta">
+        <div class="jira-summary">Auth Service Microservices Migration</div>
+        <div class="jira-detail">Assignee: John &nbsp;·&nbsp; Sprint: 12 &nbsp;·&nbsp; Labels: auth, migration, Q3</div>
+      </div>
+      <span class="jira-priority priority-high">High</span>
+    </div>
+    <div class="jira-row">
+      <span class="jira-key">STORY-14</span>
+      <div class="jira-meta">
+        <div class="jira-summary">Investigate OAuth 2.0 compatibility with legacy API</div>
+        <div class="jira-detail">Assignee: Mike &nbsp;·&nbsp; Sprint: 11 &nbsp;·&nbsp; Labels: auth, legacy, spike</div>
+      </div>
+      <span class="jira-priority priority-high">High</span>
+    </div>
+    <div class="jira-row">
+      <span class="jira-key">TASK-88</span>
+      <div class="jira-meta">
+        <div class="jira-summary">Define migration plan and timeline targeting Q3 deadline</div>
+        <div class="jira-detail">Assignee: Sarah &nbsp;·&nbsp; Sprint: 11 &nbsp;·&nbsp; Labels: planning, auth</div>
+      </div>
+      <span class="jira-priority priority-medium">Medium</span>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-header">
+      <div class="card-icon blue">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <span class="card-title">Email Summary — Ready to send</span>
+    </div>
+    <div class="email-block">
+      <div class="email-meta">
+        <div><span>Subject:</span> Meeting Summary — Auth Service Migration Planning | 10 Jun 2025</div>
+        <div style="margin-top:4px"><span>To:</span> john@company.com, mike@company.com, sarah@company.com</div>
+      </div>
+      <p>Hi all,</p>
+      <p>Please find below a summary of today's meeting covering the auth service migration planning session.</p>
+      <h3>Decisions Made</h3>
+      <ul>
+        <li>We will adopt a <strong>microservices architecture</strong> for the auth service rewrite.</li>
+        <li>Migration must be completed and tested <strong>before the Q3 release</strong>.</li>
+      </ul>
+      <h3>Action Items</h3>
+      <ul>
+        <li><strong>John</strong> — Own auth service migration plan (due: Sprint 12)</li>
+        <li><strong>Mike</strong> — Investigate OAuth 2.0 compatibility with legacy API (due: Friday)</li>
+        <li><strong>Sarah</strong> — Confirm Q3 deadline with stakeholders (due: end of week)</li>
+        <li><strong>John</strong> — Raise Jira epic for microservices migration (due: Monday)</li>
+      </ul>
+      <h3>Key Risks</h3>
+      <ul>
+        <li><strong>[High]</strong> Legacy API may not support OAuth 2.0 without a full rewrite.</li>
+        <li><strong>[Medium]</strong> Q3 deadline at risk if investigation takes longer than one week.</li>
+      </ul>
+      <p style="margin-top:12px; color:#57606a; font-size:13px;">Please review your actions and confirm by EOD tomorrow. Jira tickets have been drafted and will be assigned shortly.</p>
+      <p>Thanks,<br/>Scrum Master</p>
+    </div>
+    <div class="copy-row">
+      <button class="copy-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy email
+      </button>
+    </div>
+  </div>
+
+  <div class="how-it-works">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-label">Upload</div>
+        <div>Paste or upload Teams notes or transcript</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-label">Analyse</div>
+        <div>AI parses speakers, topics &amp; intent</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-label">Extract</div>
+        <div>Actions, risks &amp; decisions identified</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-label">Draft</div>
+        <div>Jira tickets structured &amp; ready</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-label">Send</div>
+        <div>Email summary formatted for your team</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Made with IBM Bob</div>
+</body>
+</html>

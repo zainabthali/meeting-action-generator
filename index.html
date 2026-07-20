@@ -389,7 +389,7 @@ Example:
 
   function saveKey() {
     const val = keyInput.value.trim();
-    if (!val.startsWith('AIza')) { showError('Gemini API key should start with "AIza"'); return; }
+    if (!val || val.length < 10) { showError('Please enter a valid API key.'); return; }
     localStorage.setItem('gemini_key', val);
     keyInput.value = '';
     setKeyConnected(true);
@@ -514,7 +514,11 @@ ${text}`;
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error?.message || `HTTP ${res.status}`);
+        const msg = err.error?.message || `HTTP ${res.status}`;
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          throw new Error(`Key rejected by Google (${res.status}): ${msg} — make sure you copied the key from aistudio.google.com/app/apikey`);
+        }
+        throw new Error(msg);
       }
 
       const data  = await res.json();

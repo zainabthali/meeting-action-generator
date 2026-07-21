@@ -3,383 +3,676 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ActionPilot AI</title>
+<title>ActionPilot AI — IBM</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400&display=swap');
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --ibm-blue-60: #0f62fe;
+    --ibm-blue-70: #0043ce;
+    --ibm-blue-10: #edf5ff;
+    --ibm-gray-100: #161616;
+    --ibm-gray-90: #262626;
+    --ibm-gray-80: #393939;
+    --ibm-gray-70: #525252;
+    --ibm-gray-30: #c6c6c6;
+    --ibm-gray-20: #e0e0e0;
+    --ibm-gray-10: #f4f4f4;
+    --ibm-white: #ffffff;
+    --ibm-red-60: #da1e28;
+    --ibm-green-50: #24a148;
+    --ibm-purple-60: #8a3ffc;
+    --ibm-yellow-30: #f1c21b;
+  }
+
   body {
-    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
-    font-size: 15px;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    font-size: 14px;
     line-height: 1.6;
-    background: #f7f8fa;
-    color: #1f2328;
-    padding: 32px 16px 64px;
+    background: var(--ibm-gray-10);
+    color: var(--ibm-gray-100);
+    min-height: 100vh;
   }
 
-  .container { max-width: 760px; margin: 0 auto; }
+  /* ── Top nav bar ── */
+  .ibm-nav {
+    background: var(--ibm-gray-100);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 12px;
+    border-bottom: 1px solid var(--ibm-gray-80);
+  }
+  .ibm-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .ibm-logo-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5px;
+  }
+  .ibm-logo-bars span {
+    display: block;
+    height: 2.5px;
+    background: var(--ibm-blue-60);
+    border-radius: 0;
+  }
+  .ibm-logo-bars span:nth-child(1) { width: 20px; }
+  .ibm-logo-bars span:nth-child(2) { width: 14px; margin-left: 3px; }
+  .ibm-logo-bars span:nth-child(3) { width: 20px; }
+  .ibm-logo-bars span:nth-child(4) { width: 14px; margin-left: 3px; }
+  .ibm-logo-bars span:nth-child(5) { width: 20px; }
+  .ibm-logo-bars span:nth-child(6) { width: 14px; margin-left: 3px; }
+  .ibm-logo-bars span:nth-child(7) { width: 20px; }
+  .ibm-nav-label {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ibm-white);
+    letter-spacing: 0.01em;
+  }
+  .ibm-nav-label strong { font-weight: 600; }
+  .nav-divider {
+    width: 1px; height: 20px;
+    background: var(--ibm-gray-70);
+    margin: 0 4px;
+  }
+  .ibm-nav-product {
+    font-size: 12px;
+    color: var(--ibm-gray-30);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+  }
 
-  .header { margin-bottom: 28px; }
-  .header .badge {
-    display: inline-block;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    color: #7c5cd8; background: #f0ebff;
-    border: 1px solid #d4c5f9; border-radius: 4px;
-    padding: 2px 8px; margin-bottom: 10px;
+  /* ── Page header ── */
+  .page-header {
+    background: var(--ibm-gray-90);
+    padding: 40px 32px 36px;
+    border-bottom: 3px solid var(--ibm-blue-60);
   }
-  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.3; }
-  .header p { margin-top: 6px; color: #57606a; font-size: 14px; }
-  .audience { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .audience-tag {
-    font-size: 12px; font-weight: 600; color: #57606a;
-    background: #f7f8fa; border: 1px solid #e5e7eb;
-    border-radius: 20px; padding: 3px 12px;
+  .page-header-inner { max-width: 1056px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ibm-blue-60);
+    margin-bottom: 10px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--ibm-white);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .page-header h1 strong { font-weight: 600; }
+  .page-header p {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ibm-gray-30);
+    max-width: 540px;
+    line-height: 1.5;
+  }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .ibm-tag {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ibm-gray-30);
+    background: transparent;
+    border: 1px solid var(--ibm-gray-70);
+    padding: 3px 10px;
+    letter-spacing: 0.03em;
   }
 
-  /* API Key box */
-  .api-key-box {
-    background: #fff; border: 1px solid #e5e7eb;
-    border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
+  /* ── Main content ── */
+  .main { max-width: 1056px; margin: 0 auto; padding: 32px 32px 80px; }
+
+  /* ── Tiles ── */
+  .tile {
+    background: var(--ibm-white);
+    border: 1px solid var(--ibm-gray-20);
+    padding: 24px;
+    margin-bottom: 1px;
   }
-  .api-key-box .ak-header {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  .tile + .tile { border-top: none; }
+  .tile-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ibm-gray-70);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .ak-dot { width: 8px; height: 8px; border-radius: 50%; background: #e5e7eb; flex-shrink: 0; }
-  .ak-dot.connected { background: #22c55e; }
-  .ak-label { font-size: 13px; font-weight: 700; color: #1f2328; }
-  .ak-sub { font-size: 12px; color: #57606a; margin-left: auto; }
-  .ak-row { display: flex; gap: 8px; }
+  .tile-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ibm-gray-20);
+  }
+
+  /* ── API key tile ── */
+  .ak-row { display: flex; gap: 0; margin-top: 2px; }
   .ak-row input {
-    flex: 1; border: 1px solid #e5e7eb; border-radius: 6px;
-    padding: 8px 12px; font-size: 13px; font-family: monospace;
-    color: #1f2328; background: #f7f8fa; outline: none;
+    flex: 1;
+    border: 1px solid var(--ibm-gray-30);
+    border-right: none;
+    padding: 11px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ibm-gray-100);
+    background: var(--ibm-gray-10);
+    outline: none;
+    height: 48px;
   }
-  .ak-row input:focus { border-color: #3b82d4; background: #fff; }
+  .ak-row input:focus {
+    border-color: var(--ibm-blue-60);
+    background: var(--ibm-white);
+    outline: 2px solid var(--ibm-blue-60);
+    outline-offset: -2px;
+  }
   .ak-row button {
-    padding: 8px 16px; background: #3b82d4; color: #fff;
-    border: none; border-radius: 6px; font-size: 13px;
-    font-weight: 600; cursor: pointer; white-space: nowrap;
+    height: 48px;
+    padding: 0 20px;
+    background: var(--ibm-blue-60);
+    color: var(--ibm-white);
+    border: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
   }
-  .ak-note { font-size: 11px; color: #57606a; margin-top: 7px; }
-  .ak-note a { color: #3b82d4; }
+  .ak-row button:hover { background: var(--ibm-blue-70); }
+  .ak-status-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 10px; font-size: 12px; color: var(--ibm-gray-70);
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ibm-gray-30); flex-shrink: 0;
+  }
+  .status-dot.on { background: var(--ibm-green-50); }
+  .ak-note { font-size: 12px; color: var(--ibm-gray-70); margin-top: 6px; }
+  .ak-note a { color: var(--ibm-blue-60); }
 
-  /* Upload zone */
+  /* ── Upload zone ── */
   .upload-zone {
-    border: 2px dashed #c8d3de; border-radius: 10px;
-    background: #fff; padding: 32px 24px;
-    text-align: center; cursor: pointer;
-    margin-bottom: 16px; transition: border-color 0.15s, background 0.15s;
+    border: 1px dashed var(--ibm-gray-30);
+    background: var(--ibm-gray-10);
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.1s, background 0.1s;
+    margin-bottom: 0;
   }
-  .upload-zone:hover, .upload-zone.drag-over { border-color: #3b82d4; background: #f4f8ff; }
-  .upload-zone svg { display: block; margin: 0 auto 10px; color: #57606a; }
-  .upload-zone .uz-title { font-size: 14px; font-weight: 600; }
-  .upload-zone .uz-sub { font-size: 13px; color: #57606a; margin-top: 3px; }
-  .upload-zone .uz-btn {
-    display: inline-block; margin-top: 12px;
-    padding: 7px 18px; background: #3b82d4; color: #fff;
-    font-size: 13px; font-weight: 600; border-radius: 6px; cursor: pointer;
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--ibm-blue-60);
+    background: var(--ibm-blue-10);
   }
+  .upload-zone svg { display: block; margin: 0 auto 10px; color: var(--ibm-gray-70); }
+  .uz-title { font-size: 14px; font-weight: 600; color: var(--ibm-gray-100); }
+  .uz-sub { font-size: 12px; color: var(--ibm-gray-70); margin-top: 4px; }
+  .uz-btn {
+    display: inline-block; margin-top: 14px;
+    padding: 11px 24px;
+    background: var(--ibm-white);
+    color: var(--ibm-blue-60);
+    border: 1px solid var(--ibm-blue-60);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.01em;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .uz-btn:hover { background: var(--ibm-blue-10); }
   #file-input { display: none; }
   .file-chosen {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 10px; font-size: 13px; color: #22c55e; font-weight: 600;
+    display: none; align-items: center; gap: 6px;
+    margin-top: 10px; font-size: 13px;
+    color: var(--ibm-green-50); font-weight: 600;
   }
 
-  .divider-or {
-    text-align: center; position: relative; margin: 4px 0 14px;
-    font-size: 12px; color: #57606a;
+  .or-divider {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; color: var(--ibm-gray-70);
+    margin: 16px 0;
   }
-  .divider-or::before, .divider-or::after {
-    content: ''; position: absolute; top: 50%;
-    width: calc(50% - 24px); height: 1px; background: #e5e7eb;
+  .or-divider::before, .or-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--ibm-gray-20);
   }
-  .divider-or::before { left: 0; }
-  .divider-or::after { right: 0; }
 
-  .paste-label { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 6px; display: block; }
+  /* ── Textarea ── */
+  .field-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--ibm-gray-70); margin-bottom: 6px; display: block;
+    letter-spacing: 0.02em;
+  }
   textarea {
-    width: 100%; min-height: 130px;
-    border: 1px solid #e5e7eb; border-radius: 8px;
-    padding: 12px 14px; font-family: inherit; font-size: 14px;
-    color: #1f2328; background: #fff; resize: vertical;
-    outline: none; line-height: 1.5;
+    width: 100%; min-height: 140px;
+    border: 1px solid var(--ibm-gray-30);
+    padding: 12px 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px; color: var(--ibm-gray-100);
+    background: var(--ibm-gray-10);
+    resize: vertical; outline: none; line-height: 1.5;
   }
-  textarea:focus { border-color: #3b82d4; }
+  textarea:focus {
+    border-color: var(--ibm-blue-60);
+    background: var(--ibm-white);
+    outline: 2px solid var(--ibm-blue-60);
+    outline-offset: -2px;
+  }
 
+  /* ── Generate button ── */
   .generate-btn {
-    display: flex; align-items: center; gap: 8px;
-    margin-top: 14px; padding: 11px 28px;
-    background: #7c5cd8; color: #fff;
-    font-size: 14px; font-weight: 700;
-    border: none; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 16px;
+    padding: 14px 32px;
+    background: var(--ibm-blue-60);
+    color: var(--ibm-white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer;
+    letter-spacing: 0.01em;
   }
-  .generate-btn:disabled { background: #b0a4d8; cursor: not-allowed; }
+  .generate-btn:hover:not(:disabled) { background: var(--ibm-blue-70); }
+  .generate-btn:disabled { background: var(--ibm-gray-30); cursor: not-allowed; }
 
-  /* Spinner */
-  .spinner-wrap {
-    display: none; text-align: center;
-    padding: 48px 0; color: #57606a; font-size: 14px;
-  }
-  .spinner-wrap.visible { display: block; }
-  .spinner {
-    width: 32px; height: 32px; border: 3px solid #e5e7eb;
-    border-top-color: #7c5cd8; border-radius: 50%;
-    animation: spin 0.75s linear infinite;
-    margin: 0 auto 12px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Error */
+  /* ── Error ── */
   .error-box {
-    display: none; background: #fff5f5; border: 1px solid #fca5a5;
-    border-radius: 8px; padding: 12px 16px; margin-top: 14px;
-    font-size: 13px; color: #b91c1c;
+    display: none;
+    border-left: 3px solid var(--ibm-red-60);
+    background: #fff1f1;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px; color: var(--ibm-red-60);
   }
   .error-box.visible { display: block; }
 
-  /* Output */
+  /* ── Spinner ── */
+  .spinner-wrap {
+    display: none; text-align: center;
+    padding: 48px 0; color: var(--ibm-gray-70); font-size: 14px;
+  }
+  .spinner-wrap.visible { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--ibm-gray-20);
+    border-top-color: var(--ibm-blue-60);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Output section ── */
   .output-section { display: none; margin-top: 32px; }
   .output-section.visible { display: block; }
 
-  .section-title {
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: #57606a; margin-bottom: 14px;
+  .output-header {
+    display: flex; align-items: center;
+    gap: 12px; margin-bottom: 2px;
   }
-  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
-
-  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  @media (max-width: 560px) { .cards-grid { grid-template-columns: 1fr; } }
-
-  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; }
-  .card.full { margin-bottom: 16px; }
-  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .card-icon {
-    width: 28px; height: 28px; border-radius: 6px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  .output-header h2 {
+    font-size: 18px; font-weight: 300;
+    color: var(--ibm-gray-100); letter-spacing: -0.01em;
   }
-  .card-icon.blue   { background: #dbeafe; color: #1d4ed8; }
-  .card-icon.red    { background: #fee2e2; color: #b91c1c; }
-  .card-icon.green  { background: #dcfce7; color: #15803d; }
-  .card-icon.indigo { background: #ede9fe; color: #6d28d9; }
-  .card-title { font-size: 13px; font-weight: 700; }
-  .card-count {
-    margin-left: auto; font-size: 11px; font-weight: 600; color: #57606a;
-    background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1px 8px;
+  .output-divider {
+    height: 3px; background: var(--ibm-blue-60);
+    width: 32px; flex-shrink: 0;
+  }
+
+  /* ── 4-panel grid ── */
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--ibm-gray-20);
+    border: 1px solid var(--ibm-gray-20);
+    margin-top: 16px;
+    margin-bottom: 1px;
+  }
+  @media (max-width: 600px) { .panel-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--ibm-white);
+    padding: 20px 24px;
+  }
+  .panel-header {
+    display: flex; align-items: center;
+    gap: 10px; margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ibm-gray-20);
+  }
+  .panel-icon {
+    width: 24px; height: 24px; flex-shrink: 0;
+  }
+  .panel-icon.blue   { color: var(--ibm-blue-60); }
+  .panel-icon.red    { color: var(--ibm-red-60); }
+  .panel-icon.green  { color: var(--ibm-green-50); }
+  .panel-icon.purple { color: var(--ibm-purple-60); }
+
+  .panel-title { font-size: 13px; font-weight: 600; color: var(--ibm-gray-100); letter-spacing: 0.01em; }
+  .panel-count {
+    margin-left: auto;
+    font-size: 11px; font-weight: 600;
+    color: var(--ibm-gray-70);
+    background: var(--ibm-gray-10);
+    border: 1px solid var(--ibm-gray-20);
+    padding: 2px 8px;
+    font-family: 'IBM Plex Mono', monospace;
   }
 
   .item-list { list-style: none; }
   .item-list li {
-    font-size: 13px; padding: 7px 0;
-    border-bottom: 1px solid #f0f1f3;
-    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; padding: 8px 0;
+    border-bottom: 1px solid var(--ibm-gray-10);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
   }
   .item-list li:last-child { border-bottom: none; }
-  .bullet { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-  .bullet.blue   { background: #3b82f6; }
-  .bullet.red    { background: #ef4444; }
-  .bullet.green  { background: #22c55e; }
-  .bullet.indigo { background: #8b5cf6; }
+  .item-marker {
+    width: 3px; flex-shrink: 0; margin-top: 4px;
+    height: calc(100% - 4px); min-height: 16px;
+  }
+  .item-marker.blue   { background: var(--ibm-blue-60); }
+  .item-marker.red    { background: var(--ibm-red-60); }
+  .item-marker.green  { background: var(--ibm-green-50); }
+  .item-marker.purple { background: var(--ibm-purple-60); }
 
-  /* Jira */
+  /* ── Jira tickets ── */
+  .jira-table {
+    background: var(--ibm-white);
+    border: 1px solid var(--ibm-gray-20);
+    border-top: none;
+    margin-bottom: 1px;
+  }
+  .jira-table-header {
+    display: grid;
+    grid-template-columns: 90px 1fr 100px 80px;
+    padding: 10px 20px;
+    background: var(--ibm-gray-10);
+    border-bottom: 1px solid var(--ibm-gray-20);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ibm-gray-70);
+    gap: 12px;
+  }
   .jira-row {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 8px 0; border-bottom: 1px solid #f0f1f3; font-size: 13px;
+    display: grid;
+    grid-template-columns: 90px 1fr 100px 80px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ibm-gray-10);
+    gap: 12px; align-items: start; font-size: 13px;
   }
   .jira-row:last-child { border-bottom: none; }
   .jira-key {
-    font-size: 11px; font-weight: 700; color: #3b82d4;
-    background: #eff6ff; border: 1px solid #bfdbfe;
-    border-radius: 4px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; font-weight: 600;
+    color: var(--ibm-blue-60);
   }
-  .jira-meta { flex: 1; }
-  .jira-summary { font-weight: 600; }
-  .jira-detail { color: #57606a; font-size: 12px; margin-top: 1px; }
+  .jira-summary { font-weight: 600; color: var(--ibm-gray-100); line-height: 1.4; }
+  .jira-detail { font-size: 12px; color: var(--ibm-gray-70); margin-top: 3px; line-height: 1.4; }
+  .jira-assignee { font-size: 12px; color: var(--ibm-gray-70); }
   .jira-priority {
-    font-size: 11px; font-weight: 600; border-radius: 4px;
-    padding: 2px 7px; white-space: nowrap; flex-shrink: 0;
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; letter-spacing: 0.04em;
+    display: inline-block;
   }
-  .priority-High   { background: #fee2e2; color: #b91c1c; }
-  .priority-Medium { background: #fef9c3; color: #92400e; }
-  .priority-Low    { background: #dcfce7; color: #166534; }
+  .priority-High   { background: #fff1f1; color: var(--ibm-red-60); border: 1px solid #ffb3b8; }
+  .priority-Medium { background: #fdf6dd; color: #6e5200; border: 1px solid #f1c21b; }
+  .priority-Low    { background: #defbe6; color: #044317; border: 1px solid #a7f0ba; }
 
-  /* Email */
-  .email-block {
-    background: #f7f8fa; border: 1px solid #e5e7eb;
-    border-radius: 8px; padding: 18px 20px;
-    font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+  /* ── Email ── */
+  .email-card {
+    background: var(--ibm-white);
+    border: 1px solid var(--ibm-gray-20);
+    border-top: none;
   }
-  .copy-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .email-card-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ibm-gray-20);
+    background: var(--ibm-gray-10);
+  }
+  .email-card-title { font-size: 13px; font-weight: 600; color: var(--ibm-gray-100); }
+  .email-body {
+    padding: 20px;
+    font-size: 13px; line-height: 1.75;
+    color: var(--ibm-gray-100);
+    white-space: pre-wrap; word-break: break-word;
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--ibm-white);
+  }
+  .email-actions {
+    padding: 12px 20px;
+    border-top: 1px solid var(--ibm-gray-20);
+    display: flex; justify-content: flex-end;
+  }
   .copy-btn {
-    font-size: 12px; font-weight: 600; color: #57606a;
-    background: none; border: 1px solid #e5e7eb;
-    border-radius: 5px; padding: 4px 12px; cursor: pointer;
-    display: flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px;
+    background: transparent;
+    color: var(--ibm-blue-60);
+    border: 1px solid var(--ibm-blue-60);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.01em;
+  }
+  .copy-btn:hover { background: var(--ibm-blue-10); }
+
+  /* ── Section divider ── */
+  .section-rule {
+    border: none;
+    border-top: 1px solid var(--ibm-gray-20);
+    margin: 32px 0;
   }
 
-  .footer {
-    text-align: center; margin-top: 48px;
-    padding-top: 16px; border-top: 1px solid #e5e7eb;
-    font-size: 12px; color: #57606a;
+  /* ── Footer ── */
+  .ibm-footer {
+    background: var(--ibm-gray-90);
+    border-top: 1px solid var(--ibm-gray-80);
+    padding: 24px 32px;
+    margin-top: 0;
   }
+  .ibm-footer-inner {
+    max-width: 1056px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .ibm-footer p {
+    font-size: 12px; color: var(--ibm-gray-30);
+  }
+  .ibm-footer a { color: var(--ibm-blue-60); text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="container">
 
-  <div class="header">
-    <div class="badge">AI-Powered</div>
-    <h1>ActionPilot AI</h1>
+<!-- IBM Nav -->
+<nav class="ibm-nav">
+  <a class="ibm-nav-logo" href="#">
+    <div class="ibm-logo-bars">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span class="ibm-nav-label"><strong>IBM</strong></span>
+  </a>
+  <div class="nav-divider"></div>
+  <span class="ibm-nav-product">ActionPilot AI</span>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="eyebrow">Watson · AI Productivity</div>
+    <h1><strong>ActionPilot AI</strong></h1>
     <p>AI-powered Meeting Action &amp; Delivery Assistant</p>
-    <div class="audience">
-      <span class="audience-tag">Business Analysts</span>
-      <span class="audience-tag">Scrum Masters</span>
-      <span class="audience-tag">Project Managers</span>
-      <span class="audience-tag">Tech Leads</span>
+    <div class="tag-row">
+      <span class="ibm-tag">Business Analysts</span>
+      <span class="ibm-tag">Scrum Masters</span>
+      <span class="ibm-tag">Project Managers</span>
+      <span class="ibm-tag">Tech Leads</span>
     </div>
   </div>
+</div>
+
+<!-- Main -->
+<div class="main">
 
   <!-- API Key -->
-  <div class="api-key-box">
-    <div class="ak-header">
-      <div class="ak-dot" id="ak-dot"></div>
-      <span class="ak-label">Groq API Key</span>
-      <span class="ak-sub" id="ak-status">Not connected</span>
-    </div>
+  <div class="tile">
+    <div class="tile-label">Groq API Key</div>
     <div class="ak-row">
       <input type="password" id="api-key-input" placeholder="gsk_..." autocomplete="off" />
-      <button onclick="saveKey()">Save</button>
+      <button onclick="saveKey()">Save key</button>
     </div>
-    <div class="ak-note">
-      Your key is saved only in your browser (localStorage) and sent directly to Groq — never stored elsewhere.
-      Get a free key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a> (no credit card needed).
+    <div class="ak-status-row">
+      <div class="status-dot" id="ak-dot"></div>
+      <span id="ak-status">Not connected</span>
+    </div>
+    <div class="ak-note" style="margin-top:8px;">
+      Key stored in your browser only — never sent anywhere except Groq.
+      Get a free key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a> (no credit card required).
     </div>
   </div>
 
   <!-- Upload -->
-  <div class="upload-zone" id="upload-zone">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-      <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-    </svg>
-    <div class="uz-title">Drag &amp; drop your meeting file here</div>
-    <div class="uz-sub">Supports .txt, .vtt (Teams transcript), .srt</div>
-    <label class="uz-btn" for="file-input">Browse files</label>
-    <input type="file" id="file-input" accept=".txt,.vtt,.srt,.md" />
-    <div class="file-chosen" id="file-chosen" style="display:none">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      <span id="file-name"></span>
+  <div class="tile" style="padding:0;">
+    <div style="padding:24px 24px 16px;">
+      <div class="tile-label">Upload transcript</div>
     </div>
-  </div>
-
-  <div class="divider-or">or</div>
-
-  <label class="paste-label">Paste transcript / notes directly</label>
-  <textarea id="transcript" placeholder="Paste your meeting notes or Teams transcript here…
+    <div class="upload-zone" id="upload-zone" style="margin:0 24px;">
+      <svg class="panel-icon blue" width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M26 24v4H6v-4H4v4a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-4z"/>
+        <path d="M6 12l1.41 1.41L15 5.83V24h2V5.83l7.59 7.58L26 12 16 2 6 12z"/>
+      </svg>
+      <div class="uz-title">Drag &amp; drop your meeting file</div>
+      <div class="uz-sub">Supports .txt, .vtt (Teams transcript), .srt, .md</div>
+      <label class="uz-btn" for="file-input">Browse files</label>
+      <input type="file" id="file-input" accept=".txt,.vtt,.srt,.md" />
+      <div class="file-chosen" id="file-chosen">
+        <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M14 21.414L7.586 15 6.172 16.414l7.828 7.829 14-14L26.586 8.83 14 21.414z"/></svg>
+        <span id="file-name"></span>
+      </div>
+    </div>
+    <div class="or-divider" style="margin:0 24px; padding:0 0;">
+      <span style="padding:0 8px;">or paste directly</span>
+    </div>
+    <div style="padding:0 24px 24px;">
+      <label class="field-label" for="transcript">Meeting notes / transcript</label>
+      <textarea id="transcript" placeholder="Paste your Teams meeting notes or transcript here…
 
 Example:
 [09:02] Sarah: We need to migrate the auth service before Q3. John will own this.
-[09:05] Mike: Risk — the legacy API might not support OAuth 2.0 without a rewrite.
-[09:10] Sarah: Agreed, we'll go with the microservices approach. John to raise a Jira ticket."></textarea>
+[09:05] Mike: Risk — the legacy API may not support OAuth 2.0 without a rewrite.
+[09:10] Sarah: Agreed, we'll go with microservices. John to raise a Jira ticket."></textarea>
+    </div>
+  </div>
 
   <button class="generate-btn" id="generate-btn" onclick="generate()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-    </svg>
-    Generate Outputs
+    <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M11.085 17H2v-2h9.085A7.005 7.005 0 0 1 17 9.085V2h2v7.085A7.005 7.005 0 0 1 24.915 15H30v2h-5.085A7.005 7.005 0 0 1 19 22.915V30h-2v-7.085A7.005 7.005 0 0 1 11.085 17zM18 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>
+    Generate outputs
   </button>
 
   <div class="error-box" id="error-box"></div>
 
-  <!-- Spinner -->
   <div class="spinner-wrap" id="spinner">
     <div class="spinner"></div>
-    Analysing transcript with AI…
+    <span>Analysing transcript…</span>
   </div>
 
   <!-- Output -->
   <div class="output-section" id="output-section">
-    <hr class="divider" />
-    <div class="section-title" id="output-label">Generated Outputs</div>
+    <hr class="section-rule" />
+    <div class="output-header">
+      <div class="output-divider"></div>
+      <h2 id="output-label">Generated outputs</h2>
+    </div>
 
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon blue">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <span class="card-title">Action Items</span>
-          <span class="card-count" id="actions-count"></span>
+    <!-- 4 panels -->
+    <div class="panel-grid">
+      <!-- Actions -->
+      <div class="panel">
+        <div class="panel-header">
+          <svg class="panel-icon blue" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M14 21.414L7.586 15 6.172 16.414l7.828 7.829 14-14L26.586 8.83 14 21.414z"/></svg>
+          <span class="panel-title">Action Items</span>
+          <span class="panel-count" id="actions-count">—</span>
         </div>
         <ul class="item-list" id="actions-list"></ul>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon red">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <span class="card-title">Risks</span>
-          <span class="card-count" id="risks-count"></span>
+      <!-- Risks -->
+      <div class="panel">
+        <div class="panel-header">
+          <svg class="panel-icon red" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 0 28A14 14 0 0 0 16 2zm-1 6h2v10h-2zm0 12h2v2h-2z"/></svg>
+          <span class="panel-title">Risks</span>
+          <span class="panel-count" id="risks-count">—</span>
         </div>
         <ul class="item-list" id="risks-list"></ul>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon green">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <span class="card-title">Decisions</span>
-          <span class="card-count" id="decisions-count"></span>
+      <!-- Decisions -->
+      <div class="panel">
+        <div class="panel-header">
+          <svg class="panel-icon green" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a14 14 0 1 0 0 28A14 14 0 0 0 16 2zm-2 19.59l-5-5L10.41 15 14 18.59 21.59 11 23 12.42 14 21.59z"/></svg>
+          <span class="panel-title">Decisions</span>
+          <span class="panel-count" id="decisions-count">—</span>
         </div>
         <ul class="item-list" id="decisions-list"></ul>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon indigo">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="11" y2="15"/></svg>
-          </div>
-          <span class="card-title">Jira Tickets</span>
-          <span class="card-count" id="jira-count"></span>
+      <!-- Jira summary -->
+      <div class="panel">
+        <div class="panel-header">
+          <svg class="panel-icon purple" width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M28 4H4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM9 20H7v-2h2zm0-4H7v-2h2zm0-4H7v-2h2zm14 8H11v-2h12zm0-4H11v-2h12zm0-4H11v-2h12z"/></svg>
+          <span class="panel-title">Jira Tickets</span>
+          <span class="panel-count" id="jira-count">—</span>
         </div>
         <ul class="item-list" id="jira-summary-list"></ul>
       </div>
     </div>
 
-    <!-- Jira detail -->
-    <div class="card full">
-      <div class="card-header">
-        <div class="card-icon indigo">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="11" y2="15"/></svg>
-        </div>
-        <span class="card-title">Jira Ticket Drafts — Ready to copy</span>
+    <!-- Jira detail table -->
+    <div class="jira-table">
+      <div class="jira-table-header">
+        <div>Ticket</div>
+        <div>Summary</div>
+        <div>Assignee</div>
+        <div>Priority</div>
       </div>
       <div id="jira-detail"></div>
     </div>
 
     <!-- Email -->
-    <div class="card full">
-      <div class="card-header">
-        <div class="card-icon blue">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <span class="card-title">Email Summary — Ready to send</span>
+    <div class="email-card">
+      <div class="email-card-header">
+        <svg class="panel-icon blue" width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2.2 2L16 14.78 6.2 8zM4 24V9.44l11.43 7.62a1 1 0 0 0 1.14 0L28 9.44V24z"/></svg>
+        <span class="email-card-title">Email Summary</span>
       </div>
-      <div class="email-block" id="email-block"></div>
-      <div class="copy-row">
+      <div class="email-body" id="email-block"></div>
+      <div class="email-actions">
         <button class="copy-btn" onclick="copyEmail()">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor"><path d="M28 10v18H10V10h18m0-2H10a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2z"/><path d="M4 18H2V4a2 2 0 0 1 2-2h14v2H4z"/></svg>
           <span id="copy-label">Copy email</span>
         </button>
       </div>
     </div>
+
+  </div><!-- /output-section -->
+
+</div><!-- /main -->
+
+<!-- Footer -->
+<footer class="ibm-footer">
+  <div class="ibm-footer-inner">
+    <p>© IBM Corporation 2025 &nbsp;·&nbsp; Made with IBM Bob</p>
+    <p><a href="https://console.groq.com/keys" target="_blank">Get Groq API key</a></p>
   </div>
-
-</div>
-
-<div class="footer">Made with IBM Bob</div>
+</footer>
 
 <script>
   // ── API Key ──────────────────────────────────────────────────────────────
@@ -393,19 +686,15 @@ Example:
     localStorage.setItem('groq_key', val);
     keyInput.value = '';
     setKeyConnected(true);
+    hideError();
   }
-
   function setKeyConnected(yes) {
-    akDot.className = 'ak-dot' + (yes ? ' connected' : '');
+    akDot.className = 'status-dot' + (yes ? ' on' : '');
     akStatus.textContent = yes ? 'Connected' : 'Not connected';
   }
-
-  // Load saved key on startup
   window.addEventListener('DOMContentLoaded', () => {
     if (localStorage.getItem('groq_key')) setKeyConnected(true);
   });
-
-  // Allow Enter in key input
   keyInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveKey(); });
 
   // ── File upload ──────────────────────────────────────────────────────────
@@ -416,61 +705,37 @@ Example:
   const transcript = document.getElementById('transcript');
 
   fileInput.addEventListener('change', () => {
-    const f = fileInput.files[0];
-    if (!f) return;
+    const f = fileInput.files[0]; if (!f) return;
     const reader = new FileReader();
-    reader.onload = e => {
-      transcript.value = e.target.result;
-      fileName.textContent = f.name;
-      fileChosen.style.display = 'inline-flex';
-    };
+    reader.onload = e => { transcript.value = e.target.result; fileName.textContent = f.name; fileChosen.style.display = 'inline-flex'; };
     reader.readAsText(f);
   });
-
-  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragover',  e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
   uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
   uploadZone.addEventListener('drop', e => {
-    e.preventDefault();
-    uploadZone.classList.remove('drag-over');
-    const f = e.dataTransfer.files[0];
-    if (!f) return;
+    e.preventDefault(); uploadZone.classList.remove('drag-over');
+    const f = e.dataTransfer.files[0]; if (!f) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-      transcript.value = ev.target.result;
-      fileName.textContent = f.name;
-      fileChosen.style.display = 'inline-flex';
-    };
+    reader.onload = ev => { transcript.value = ev.target.result; fileName.textContent = f.name; fileChosen.style.display = 'inline-flex'; };
     reader.readAsText(f);
   });
 
   // ── Helpers ──────────────────────────────────────────────────────────────
-  function showError(msg) {
-    const el = document.getElementById('error-box');
-    el.textContent = msg;
-    el.classList.add('visible');
-  }
-  function hideError() {
-    document.getElementById('error-box').classList.remove('visible');
-  }
-  function setSpinner(on) {
-    document.getElementById('spinner').className = 'spinner-wrap' + (on ? ' visible' : '');
-  }
-  function setOutput(on) {
-    document.getElementById('output-section').className = 'output-section' + (on ? ' visible' : '');
-  }
+  function showError(msg) { const el = document.getElementById('error-box'); el.textContent = '⚠ ' + msg; el.classList.add('visible'); }
+  function hideError()    { document.getElementById('error-box').classList.remove('visible'); }
+  function setSpinner(on) { document.getElementById('spinner').className = 'spinner-wrap' + (on ? ' visible' : ''); }
+  function setOutput(on)  { document.getElementById('output-section').className = 'output-section' + (on ? ' visible' : ''); }
 
   // ── Generate ─────────────────────────────────────────────────────────────
   async function generate() {
     hideError();
     const key  = localStorage.getItem('groq_key');
     const text = transcript.value.trim();
-
     if (!key)  { showError('Please save your Groq API key first.'); return; }
     if (!text) { showError('Please upload a file or paste your transcript.'); return; }
 
     document.getElementById('generate-btn').disabled = true;
-    setSpinner(true);
-    setOutput(false);
+    setSpinner(true); setOutput(false);
 
     const prompt = `You are an expert Business Analyst and Scrum Master assistant.
 Analyse the following meeting transcript or notes and extract structured data.
@@ -502,32 +767,19 @@ ${text}`;
     try {
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${key}`
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          temperature: 0.2,
-          messages: [{ role: 'user', content: prompt }]
-        })
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.2, messages: [{ role: 'user', content: prompt }] })
       });
-
       if (!res.ok) {
         const err = await res.json();
-        const msg = err.error?.message || `HTTP ${res.status}`;
-        throw new Error(`Groq error (${res.status}): ${msg}`);
+        throw new Error(`Groq error (${res.status}): ${err.error?.message || res.status}`);
       }
-
       const data  = await res.json();
       const raw   = data.choices[0].message.content.trim();
-      // Strip ```json fences if model adds them
-      const clean = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/,'');
-      const out   = JSON.parse(clean);
-      renderOutput(out);
-
+      const clean = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/, '');
+      renderOutput(JSON.parse(clean));
     } catch (e) {
-      showError('Error: ' + e.message);
+      showError(e.message);
     } finally {
       document.getElementById('generate-btn').disabled = false;
       setSpinner(false);
@@ -535,69 +787,45 @@ ${text}`;
   }
 
   // ── Render ────────────────────────────────────────────────────────────────
-  function esc(s) {
-    if (!s) return '';
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
+  function esc(s) { if (!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-  function renderList(ulId, countId, items, renderFn) {
-    const ul = document.getElementById(ulId);
-    const ct = document.getElementById(countId);
-    ul.innerHTML = items.map(renderFn).join('');
-    ct.textContent = items.length + ' item' + (items.length !== 1 ? 's' : '');
+  function renderList(ulId, countId, items, colour, renderFn) {
+    document.getElementById(ulId).innerHTML = items.map(renderFn).join('');
+    document.getElementById(countId).textContent = items.length;
   }
 
   function renderOutput(out) {
-    // Actions
-    renderList('actions-list', 'actions-count', out.actions || [], a =>
-      `<li><span class="bullet blue"></span><span><strong>${esc(a.owner)}</strong> — ${esc(a.task)}${a.due ? ` <span style="color:#57606a;font-size:12px;">(${esc(a.due)})</span>` : ''}</span></li>`
-    );
+    renderList('actions-list', 'actions-count', out.actions || [], 'blue', a =>
+      `<li><div class="item-marker blue"></div><span><strong>${esc(a.owner)}</strong> — ${esc(a.task)}${a.due ? ` <span style="color:var(--ibm-gray-70);font-size:12px;">(${esc(a.due)})</span>` : ''}</span></li>`);
 
-    // Risks
-    renderList('risks-list', 'risks-count', out.risks || [], r =>
-      `<li><span class="bullet red"></span><span><strong>${esc(r.level)}</strong> — ${esc(r.description)}</span></li>`
-    );
+    renderList('risks-list', 'risks-count', out.risks || [], 'red', r =>
+      `<li><div class="item-marker red"></div><span><strong>${esc(r.level)}</strong> — ${esc(r.description)}</span></li>`);
 
-    // Decisions
-    renderList('decisions-list', 'decisions-count', out.decisions || [], d =>
-      `<li><span class="bullet green"></span><span>${esc(d.decision)}</span></li>`
-    );
+    renderList('decisions-list', 'decisions-count', out.decisions || [], 'green', d =>
+      `<li><div class="item-marker green"></div><span>${esc(d.decision)}</span></li>`);
 
-    // Jira summary list
-    renderList('jira-summary-list', 'jira-count', out.jira_tickets || [], t =>
-      `<li><span class="bullet indigo"></span><span><strong>${esc(t.type)}</strong> — ${esc(t.summary)}</span></li>`
-    );
+    renderList('jira-summary-list', 'jira-count', out.jira_tickets || [], 'purple', t =>
+      `<li><div class="item-marker purple"></div><span><strong>${esc(t.type)}</strong> — ${esc(t.summary)}</span></li>`);
 
-    // Jira detail rows
-    const jiraDetail = document.getElementById('jira-detail');
-    jiraDetail.innerHTML = (out.jira_tickets || []).map((t, i) => {
+    document.getElementById('jira-detail').innerHTML = (out.jira_tickets || []).map((t, i) => {
       const key = t.type.substring(0,1).toUpperCase() + '-' + String(i + 1).padStart(2,'0');
-      const labels = (t.labels || []).join(', ');
       return `<div class="jira-row">
-        <span class="jira-key">${esc(key)}</span>
-        <div class="jira-meta">
-          <div class="jira-summary">${esc(t.summary)}</div>
-          <div class="jira-detail">${t.assignee ? `Assignee: ${esc(t.assignee)} &nbsp;·&nbsp; ` : ''}${labels ? `Labels: ${esc(labels)}` : ''}<br/><span style="color:#1f2328;">${esc(t.detail)}</span></div>
-        </div>
-        <span class="jira-priority priority-${esc(t.priority)}">${esc(t.priority)}</span>
+        <div><span class="jira-key">${esc(key)}</span><br/><span style="font-size:11px;color:var(--ibm-gray-70);">${esc(t.type)}</span></div>
+        <div><div class="jira-summary">${esc(t.summary)}</div><div class="jira-detail">${esc(t.detail)}</div></div>
+        <div class="jira-assignee">${esc(t.assignee) || '—'}<br/><span style="font-size:11px;">${(t.labels||[]).map(l=>`<span style="background:var(--ibm-gray-10);border:1px solid var(--ibm-gray-20);padding:1px 5px;font-size:10px;">${esc(l)}</span>`).join(' ')}</span></div>
+        <div><span class="jira-priority priority-${esc(t.priority)}">${esc(t.priority)}</span></div>
       </div>`;
     }).join('');
 
-    // Email
     const email = out.email || {};
-    const emailEl = document.getElementById('email-block');
-    emailEl.textContent = `To: ${email.to || ''}\nSubject: ${email.subject || ''}\n\n${email.body || ''}`;
+    document.getElementById('email-block').textContent = `To: ${email.to || ''}\nSubject: ${email.subject || ''}\n\n${email.body || ''}`;
 
-    // Label
-    document.getElementById('output-label').textContent = 'Generated Outputs';
     setOutput(true);
     document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── Copy email ────────────────────────────────────────────────────────────
   function copyEmail() {
-    const text = document.getElementById('email-block').textContent;
-    navigator.clipboard.writeText(text).then(() => {
+    navigator.clipboard.writeText(document.getElementById('email-block').textContent).then(() => {
       const lbl = document.getElementById('copy-label');
       lbl.textContent = 'Copied!';
       setTimeout(() => { lbl.textContent = 'Copy email'; }, 2000);
